@@ -1,8 +1,9 @@
 # skills
 
-Two Agent Skills for writing documents and keeping notes. `doc-author`
-writes, files, and maintains documents for a reader. `note-author` records
-durable facts as small Markdown files that you can search.
+Three Agent Skills. `doc-author` writes, files, and maintains documents
+for a reader. `note-author` records durable facts as small Markdown files
+that you can search. `interface-design` designs and reviews web pages,
+application screens, and terminal interfaces.
 
 Each skill is a directory in `skills/` with a `SKILL.md` under the
 [Agent Skills standard](https://agentskills.io/). The repository is not
@@ -42,6 +43,7 @@ installed into a harness. `link.sh` links it into one.
    Harness:    Claude Code (claude-code)
    Skills:     /Users/you/.claude/skills
      linked doc-author
+     linked interface-design
      linked note-author
 
    The links point into /Users/you/src/skills.
@@ -53,8 +55,9 @@ installed into a harness. `link.sh` links it into one.
    It links added skills and rules, and removes the links to deleted ones.
    ```
 
-3. Set the config, as the next section says. Both skills stop until their
-   required key has a value.
+3. Set the config, as the next section says. `doc-author` and
+   `note-author` stop until their required key has a value.
+   `interface-design` has no config.
 
 `./link.sh --list` shows the other harness ids. To link the skills into
 one more harness, run the script again with that id.
@@ -115,12 +118,14 @@ links to deleted ones. When nothing changed, the script writes
 |---|---|---|
 | `skills/doc-author/` | Writes, files, and maintains documents for a reader: plans, design docs, reports, runbooks, and the documentation that ships with software. | `doc-platform` (required) |
 | `skills/note-author/` | Captures, retrieves, and maintains durable notes as atomic Markdown files. | `vault-dir` (required) |
+| `skills/interface-design/` | Designs and reviews what a person sees and operates: web pages, application screens, controls, and terminal interfaces. Settles the structure, compares alternatives, then checks the rendered result. | none |
 | `link.sh` | The link script, a copy from the meta-skills repository. It has its own version and its own copy of the license notice. | none |
 | `AGENTS.md` | Instructions for agents that work on this repository: the version procedure. `CLAUDE.md` and `GEMINI.md` import it. `link.sh` does not link it. | none |
 | `VERSION` | The version of the repository. | none |
 
-Link both skills. Each one names the other as the place for work that it
-does not do, and both carry the same table in `references/note-or-doc.md`.
+Link `doc-author` and `note-author` together. Each one names the other as
+the place for work that it does not do, and both carry the same table in
+`references/note-or-doc.md`. `interface-design` works alone.
 
 ## Portability
 
@@ -129,6 +134,11 @@ check of 2026-11-02 found no dependence on one harness. It found only
 subject matter: `doc-author` lists `CLAUDE.md` and `AGENTS.md` as files
 that it does not write, and `note-author` says that it does not apply to
 the auto-memory of Claude Code.
+
+The portability check of `interface-design` on 2026-12-29 found no hits.
+Its facts about Claude Code are in `references/claude-code.md`. In a
+harness with no reference file, the skill uses the tools of that harness to
+render and capture an interface.
 
 The skills have run in Claude Code. No run in another harness is on
 record.
@@ -145,6 +155,9 @@ context when the skill loads.
 - A POSIX shell (`sh`) and `git`, for `link.sh`.
 - `git`, for `note-author`, to find the root of a project.
 - A skill that implements the platform contract, for `doc-author`.
+- A way to render an interface and capture a picture of it, for
+  `interface-design`: a browser for web work, and a terminal for terminal
+  work.
 
 ## Versioning
 
