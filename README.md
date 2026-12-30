@@ -1,9 +1,10 @@
 # skills
 
-Three Agent Skills. `doc-author` writes, files, and maintains documents
+Four Agent Skills. `doc-author` writes, files, and maintains documents
 for a reader. `note-author` records durable facts as small Markdown files
 that you can search. `interface-design` designs and reviews web pages,
-application screens, and terminal interfaces.
+application screens, and terminal interfaces. `coordinate` runs a batch of
+tasks through one session that starts and checks worker agents.
 
 Each skill is a directory in `skills/` with a `SKILL.md` under the
 [Agent Skills standard](https://agentskills.io/). The repository is not
@@ -42,6 +43,7 @@ installed into a harness. `link.sh` links it into one.
    Repository: /Users/you/src/skills
    Harness:    Claude Code (claude-code)
    Skills:     /Users/you/.claude/skills
+     linked coordinate
      linked doc-author
      linked interface-design
      linked note-author
@@ -57,7 +59,7 @@ installed into a harness. `link.sh` links it into one.
 
 3. Set the config, as the next section says. `doc-author` and
    `note-author` stop until their required key has a value.
-   `interface-design` has no config.
+   `interface-design` and `coordinate` have no config.
 
 `./link.sh --list` shows the other harness ids. To link the skills into
 one more harness, run the script again with that id.
@@ -119,13 +121,14 @@ links to deleted ones. When nothing changed, the script writes
 | `skills/doc-author/` | Writes, files, and maintains documents for a reader: plans, design docs, reports, runbooks, and the documentation that ships with software. | `doc-platform` (required) |
 | `skills/note-author/` | Captures, retrieves, and maintains durable notes as atomic Markdown files. | `vault-dir` (required) |
 | `skills/interface-design/` | Designs and reviews what a person sees and operates: web pages, application screens, controls, and terminal interfaces. Settles the structure, compares alternatives, then checks the rendered result. | none |
+| `skills/coordinate/` | Runs a batch of tasks through one coordinator session: decides which tasks get a worker, writes each brief, checks each result, and ends with one report. | none |
 | `link.sh` | The link script, a copy from the meta-skills repository. It has its own version and its own copy of the license notice. | none |
 | `AGENTS.md` | Instructions for agents that work on this repository: the version procedure. `CLAUDE.md` and `GEMINI.md` import it. `link.sh` does not link it. | none |
 | `VERSION` | The version of the repository. | none |
 
 Link `doc-author` and `note-author` together. Each one names the other as
 the place for work that it does not do, and both carry the same table in
-`references/note-or-doc.md`. `interface-design` works alone.
+`references/note-or-doc.md`. `interface-design` and `coordinate` work alone.
 
 ## Portability
 
@@ -135,8 +138,9 @@ subject matter: `doc-author` lists `CLAUDE.md` and `AGENTS.md` as files
 that it does not write, and `note-author` says that it does not apply to
 the auto-memory of Claude Code.
 
-The portability check of `interface-design` on 2026-12-29 found no hits.
-Its facts about Claude Code are in `references/claude-code.md`. In a
+The portability check found no hits in `interface-design` on 2026-12-29,
+and none in `coordinate` on 2026-12-30. The facts about Claude Code are in
+the `references/claude-code.md` of each skill. For `interface-design`, in a
 harness with no reference file, the skill uses the tools of that harness to
 render and capture an interface.
 
